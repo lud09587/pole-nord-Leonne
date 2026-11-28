@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a0d16">
+<title>Courrier du Pôle Nord</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e2bd62;--gold2:#a8771f;--parch:#efe0bb;--parch2:#dcc58f;--ink:#45250e;--red:#9b1520}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% 20%,#4a0d16,#1c0408 75%) fixed;color:var(--parch);font:17px/1.5 "IM Fell English",Georgia,serif;overflow-x:hidden;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:20px 14px 50px}
+header{display:flex;align-items:center;gap:14px;justify-content:center;text-align:center;flex-wrap:wrap}
+.seal{width:70px;height:70px;flex:none}
+h1{font:900 clamp(24px,6.5vw,42px)/1.08 "Cinzel Decorative",serif;margin:0;background:linear-gradient(180deg,#fff1c4,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 2px #0008)}
+.sub{font:clamp(22px,6vw,32px)/1.1 "Great Vibes",cursive;color:#f6dca0;margin:2px 0 0}
+#hero{display:grid;place-items:center;gap:12px;text-align:center;min-height:300px;margin-top:20px}
+.hero-title{font:clamp(32px,8vw,50px)/1.1 "Great Vibes",cursive;color:#fff4d4;text-shadow:0 2px 8px #000a,0 0 18px #ffcf6f88;margin:0}
+.hero-note{margin:0;color:#f3dfb2;font-style:italic}
+.env{position:relative;width:min(420px,88vw);aspect-ratio:1.55;border:0;padding:0;background:none;cursor:pointer;perspective:900px;filter:drop-shadow(0 16px 22px #000a);animation:bob 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.env .body{position:absolute;inset:0;background:linear-gradient(160deg,var(--parch),var(--parch2));border-radius:6px;box-shadow:inset 0 0 40px #8a5b1f55,0 0 0 3px #ffe39a,0 0 40px 8px #ffd36a88}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top;background:linear-gradient(180deg,#f4e6c3,#d8bf86);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s cubic-bezier(.5,0,.3,1) .3s;z-index:3}
+.env .letter{position:absolute;left:8%;right:8%;top:10%;bottom:6%;background:#fbf3dc;border-radius:4px;z-index:2;display:grid;place-items:center;font:32px "Great Vibes",cursive;color:var(--red);transition:transform .9s cubic-bezier(.3,1.3,.5,1) .8s}
+.env .wax{position:absolute;left:50%;top:58%;width:22%;translate:-50% -50%;z-index:4;transition:transform .45s,opacity .45s}
+.env.open{animation:none}.env.open .wax{transform:scale(1.4) rotate(-25deg);opacity:0}.env.open .flap{transform:rotateX(180deg);z-index:1}.env.open .letter{transform:translateY(-55%)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+h2{font:700 clamp(20px,5vw,28px)/1.1 "Cinzel Decorative",serif;color:var(--gold);text-align:center;margin:34px 0 16px}
+.box{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:16px}
+.card{position:relative;background:linear-gradient(160deg,var(--parch),var(--parch2));color:var(--ink);border-radius:6px;padding:14px;border:0;text-align:left;font:inherit;cursor:pointer;box-shadow:0 10px 18px #0007,inset 0 0 30px #8a5b1f44;display:flex;flex-direction:column;gap:5px}
+.card .thumb{aspect-ratio:16/9;border-radius:4px;background:#3a1a10 center/cover;border:3px solid var(--gold2)}
+.card .from{font:24px/1 "Great Vibes",cursive;color:var(--red)}
+.card .t{font-size:18px;line-height:1.25}
+.card .d{font-size:14px;font-style:italic;color:#6b4423}
+.badge{position:absolute;top:-10px;right:-8px;background:var(--red);color:#fff;font:700 13px "Cinzel Decorative",serif;padding:6px 10px;border-radius:20px;border:2px solid var(--gold)}
+.card.locked{filter:saturate(.6) brightness(.85);cursor:default}
+.card.locked .thumb{display:grid;place-items:center;font:44px "Great Vibes",cursive;color:var(--gold)}
+.empty{text-align:center;font-style:italic;color:#f0d9a8}
+.veil{position:fixed;inset:0;z-index:20;background:#12020599;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.veil.on{display:flex}
+.frame{width:min(860px,100%);background:linear-gradient(160deg,var(--parch),var(--parch2));color:var(--ink);border-radius:10px;padding:14px;box-shadow:0 0 0 4px var(--gold2),0 0 0 8px var(--gold),0 30px 60px #000c;position:relative;animation:pop .5s cubic-bezier(.3,1.4,.5,1);margin:auto}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.frame .from{font:clamp(28px,7vw,42px)/1 "Great Vibes",cursive;color:var(--red);margin:4px 50px 2px 0}
+.frame h3{font:700 clamp(17px,4.5vw,26px)/1.2 "Cinzel Decorative",serif;margin:0 0 10px;color:#5b300f}
+video{width:100%;display:block;border-radius:6px;background:#000;border:4px solid var(--gold2)}
+.note{font:clamp(24px,6.5vw,32px)/1.3 "Great Vibes",cursive;margin:14px 0 2px;white-space:pre-wrap}
+.sign{text-align:right;font:28px "Great Vibes",cursive;color:var(--red);margin:0}
+.x{position:absolute;top:8px;right:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);background:var(--red);color:#fff;font:700 22px/1 serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+  <header>
+    <svg class="seal" id="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><radialGradient id="wx" cx="40%" cy="35%"><stop offset="0" stop-color="#d23a42"/><stop offset=".7" stop-color="#9b1520"/><stop offset="1" stop-color="#5e0a10"/></radialGradient></defs>
+      <path fill="url(#wx)" d="M50 4l7 5 8-2 4 7 8 1 1 8 7 4-2 8 5 7-5 7 2 8-7 4-1 8-8 1-4 7-8-2-7 5-7-5-8 2-4-7-8-1-1-8-7-4 2-8-5-7 5-7-2-8 7-4 1-8 8-1 4-7 8 2z"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#6d0a12" stroke-width="3"/>
+      <text x="50" y="59" text-anchor="middle" font-family="Cinzel Decorative" font-weight="900" font-size="26" fill="#6d0a12">PN</text>
+    </svg>
+    <div><h1>Courrier du Pôle Nord</h1><p class="sub">Livré par les lutins</p></div>
+  </header>
+  <section id="hero" aria-live="polite"><p class="hero-note">Les lutins ouvrent la boîte aux lettres…</p></section>
+  <h2>Ta boîte aux lettres</h2>
+  <div class="box" id="box"></div>
+</main>
+<div class="veil" id="player" role="dialog" aria-modal="true">
+  <div class="frame">
+    <button class="x" id="close" aria-label="Fermer">×</button>
+    <p class="from" id="pFrom"></p>
+    <h3 id="pTitle"></h3>
+    <video id="pVideo" controls playsinline preload="metadata"></video>
+    <p class="note" id="pNote"></p>
+    <p class="sign" id="pSign"></p>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = ms => new Date(ms).toLocaleString('fr-FR', {weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
+const safe = s => String(s || '').replace(/[^A-Za-z0-9_.-]/g, '');
+let msgs = [], seen = {};
+try { seen = JSON.parse(localStorage.getItem('pn_seen') || '{}'); } catch(e){}
+const saveSeen = () => { try { localStorage.setItem('pn_seen', JSON.stringify(seen)); } catch(e){} };
+const avail = m => new Date(m.date).getTime() <= Date.now();
+
+function bells(){ try { const a = new (window.AudioContext||window.webkitAudioContext)();
+  [1568,2093,2637,3136].forEach((f,i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f;
+    const t = a.currentTime + i*.12; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.2,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+1.2);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t+1.3); }); } catch(e){} }
+
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function renderHero(){
+  const h = $('hero'); h.textContent = '';
+  const ready = msgs.filter(avail).sort((a,b) => new Date(b.date) - new Date(a.date));
+  const fresh = ready.find(m => !seen[m.id]);
+  const next = msgs.filter(m => !avail(m)).sort((a,b) => new Date(a.date) - new Date(b.date))[0];
+  if (fresh){
+    h.append(el('p','hero-title','Un message magique est arrivé !'));
+    const b = el('button','env'); b.setAttribute('aria-label','Ouvrir le message');
+    b.innerHTML = '<div class="body"></div><div class="letter">Pour Léonne</div><div class="flap"></div>' + $('seal').outerHTML.replace('class="seal" id="seal"','class="wax"').replace(/wx/g,'wx2');
+    b.onclick = () => { bells(); b.classList.add('open'); setTimeout(() => open(fresh), 1700); };
+    h.append(b, el('p','hero-note','De la part de ' + (fresh.from || 'Pôle Nord') + ' · touche l’enveloppe pour l’ouvrir'));
+  } else if (next){
+    h.append(el('p','hero-title','Les lutins préparent ton prochain message…'), el('p','hero-note','Il arrivera ' + fmt(new Date(next.date)) + '.'));
+  } else if (ready.length){
+    h.append(el('p','hero-title','Tu as lu tous tes messages !'), el('p','hero-note','Le Père Noël t’écrira bientôt… Surveille ta boîte aux lettres.'));
+  } else {
+    h.append(el('p','hero-title','Le Père Noël prépare son premier message…'), el('p','hero-note','Reviens vite voir ta boîte aux lettres !'));
+  }
+}
+function renderBox(){
+  const box = $('box'); box.textContent = '';
+  const list = [...msgs].sort((a,b) => new Date(b.date) - new Date(a.date));
+  if (!list.length){ box.append(el('p','empty','Ta boîte aux lettres est encore vide.')); return; }
+  for (const m of list){
+    const c = el('button','card'), th = el('div','thumb');
+    if (avail(m)){
+      th.style.backgroundImage = 'url("' + safe(m.id) + '.jpg")';
+      c.append(th, el('span','from', m.from || 'Pôle Nord'), el('span','t', m.title || 'Message magique'), el('span','d', (seen[m.id] ? 'Lu · ' : 'Arrivé ') + fmt(new Date(m.date))));
+      if (!seen[m.id]) c.append(el('span','badge','Nouveau'));
+      c.onclick = () => { bells(); open(m); };
+    } else {
+      c.classList.add('locked'); c.disabled = true; th.textContent = '?';
+      c.append(th, el('span','from','Message en route'), el('span','t','Scellé jusqu’à son arrivée'), el('span','d','Arrive ' + fmt(new Date(m.date))));
+    }
+    box.append(c);
+  }
+}
+function render(){ renderHero(); renderBox(); }
+
+function open(m){
+  $('pFrom').textContent = 'De la part de ' + (m.from || 'Pôle Nord');
+  $('pTitle').textContent = m.title || '';
+  $('pNote').textContent = m.note || '';
+  $('pSign').textContent = m.note ? (m.from || '') : '';
+  const v = $('pVideo'); v.src = safe(m.id) + '.mp4'; v.poster = safe(m.id) + '.jpg';
+  $('player').classList.add('on'); v.play().catch(() => {});
+  if (!seen[m.id]){ seen[m.id] = Date.now(); saveSeen(); }
+}
+function close(){ const v = $('pVideo'); v.pause(); v.removeAttribute('src'); v.load(); $('player').classList.remove('on'); render(); }
+$('close').onclick = close;
+$('player').onclick = e => { if (e.target === $('player')) close(); };
+
+async function load(){
+  try {
+    const r = await fetch('messages.json?t=' + Date.now(), {cache:'no-store'});
+    const j = await r.json(); msgs = Array.isArray(j.messages) ? j.messages : [];
+    if (!$('player').classList.contains('on')) render();
+  } catch(e){ if (!msgs.length) $('hero').textContent = 'Le Pôle Nord ne répond pas… vérifie le Wi-Fi.'; }
+}
+load(); setInterval(load, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+
+const cv = $('snow'), cx = cv.getContext('2d'); let fl = [];
+const size = () => { cv.width = innerWidth; cv.height = innerHeight; fl = Array.from({length:90}, () => ({x:Math.random()*cv.width, y:Math.random()*cv.height, r:1+Math.random()*3, s:.3+Math.random(), p:Math.random()*6})); };
+size(); addEventListener('resize', size);
+const tick = t => { cx.clearRect(0,0,cv.width,cv.height); cx.fillStyle = 'rgba(255,255,255,.8)';
+  for (const f of fl){ f.y += f.s; if (f.y > cv.height) f.y = -5; cx.beginPath(); cx.arc(f.x + Math.sin(t/1200+f.p)*10, f.y, f.r, 0, 7); cx.fill(); }
+  requestAnimationFrame(tick); };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tick);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

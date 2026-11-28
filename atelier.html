@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3b24">
+<meta name="robots" content="noindex">
+<title>Atelier du Père Noël</title>
+<link rel="manifest" href="atelier.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e2bd62;--gold2:#a8771f;--parch:#efe0bb;--parch2:#dcc58f;--ink:#45250e;--red:#9b1520;--green:#1d3b24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 10%,#2c5434,#0e1f12 75%) fixed;color:var(--ink);font:16px/1.5 "IM Fell English",Georgia,serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:18px 12px 50px}
+h1{font:700 clamp(22px,6vw,34px)/1.1 "Cinzel Decorative",serif;color:var(--gold);text-align:center;margin:6px 0 2px}
+.sub{font:26px/1 "Great Vibes",cursive;color:#f3dfb2;text-align:center;margin:0 0 16px}
+.card{background:linear-gradient(160deg,var(--parch),var(--parch2));border-radius:10px;padding:16px;box-shadow:0 0 0 3px var(--gold2),0 14px 30px #0009;margin-bottom:18px}
+h2{font:700 19px "Cinzel Decorative",serif;margin:0 0 8px;color:#5b300f}
+label{display:block;font-size:15px;margin:12px 0 4px;color:#5b300f}
+input,select,textarea{width:100%;font:16px "IM Fell English",serif;padding:10px 12px;border:2px solid var(--gold2);border-radius:6px;background:#fffaf0;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.btn{min-height:46px;padding:10px 18px;border-radius:24px;border:2px solid var(--gold2);background:var(--red);color:#fff;font:700 15px "Cinzel Decorative",serif;cursor:pointer}
+.btn.alt{background:#fffaf0;color:var(--ink)}
+.btn:disabled{opacity:.5}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.msg{font-style:italic;color:#7a1a10;margin:10px 0 0;min-height:1.4em;white-space:pre-wrap}
+.bar{height:10px;border-radius:5px;background:#0002;overflow:hidden;margin-top:8px;display:none}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.li{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #a8771f88;align-items:center}
+.li img{width:90px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#3a1a10}
+.li b{display:block;line-height:1.2}.li small{color:#6b4423;font-style:italic}
+.li .btn{min-height:36px;padding:5px 12px;font-size:12px;margin-top:4px}
+a{color:var(--red)}
+.help{font-size:14px;color:#5b300f}
+</style>
+</head>
+<body>
+<main>
+  <h1>Atelier du Père Noël</h1>
+  <p class="sub">Le bureau de poste secret des lutins</p>
+
+  <section class="card" id="setup" hidden>
+    <h2>Clé de l’atelier</h2>
+    <p class="help">Colle ici ton jeton GitHub (accès « Contents : Read and write » au seul dépôt pole-nord-Leonne). Il reste uniquement dans ce téléphone.</p>
+    <label for="tok">Jeton GitHub</label>
+    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+    <div class="acts"><button class="btn" id="saveTok" type="button">Ouvrir l’atelier</button></div>
+    <p class="msg" id="tokMsg"></p>
+  </section>
+
+  <section class="card" id="send" hidden>
+    <h2>Envoyer un message à Léonne</h2>
+    <form id="form">
+      <label for="fVideo">Vidéo (MP4, 45 Mo maximum)</label>
+      <input id="fVideo" type="file" accept="video/mp4,video/*">
+      <div class="row">
+        <div><label for="fFrom">De la part de</label>
+          <select id="fFrom"><option>Le Père Noël</option><option>Les Lutins Farceurs</option><option>La Mère Noël</option><option>Rudolph le renne</option></select></div>
+        <div><label for="fAt">Arrive le</label><input id="fAt" type="datetime-local"></div>
+      </div>
+      <label for="fTitle">Titre</label>
+      <input id="fTitle" maxlength="80" placeholder="Les lutins sont en vacances !">
+      <label for="fNote">Petit mot écrit à la plume</label>
+      <textarea id="fNote" maxlength="400" placeholder="Ho ho ho, ma chère Léonne…"></textarea>
+      <div class="acts"><button class="btn" id="go" type="submit">Envoyer par traîneau</button></div>
+      <div class="bar" id="bar"><i></i></div>
+      <p class="msg" id="fMsg"></p>
+    </form>
+  </section>
+
+  <section class="card" id="sent" hidden>
+    <h2>Messages envoyés</h2>
+    <div id="list"></div>
+    <div class="acts">
+      <a class="btn alt" href="./" target="_blank" rel="noopener">Voir la page de Léonne</a>
+      <button class="btn alt" id="forget" type="button">Oublier le jeton</button>
+    </div>
+  </section>
+</main>
+<script>
+{
+const REPO = 'lud09587/pole-nord-Leonne', BR = 'main', API = 'https://api.github.com/repos/' + REPO + '/contents/';
+const $ = id => document.getElementById(id);
+const fmt = d => new Date(d).toLocaleString('fr-FR', {weekday:'short', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
+let token = ''; try { token = localStorage.getItem('pn_token') || ''; } catch(e){}
+let data = {messages:[]}, dataSha = null;
+
+const hdr = () => ({'Authorization':'Bearer ' + token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'});
+async function gh(path, opts={}){
+  const r = await fetch(API + path + (opts.method ? '' : '?ref=' + BR + '&t=' + Date.now()), {...opts, headers:{...hdr(), ...(opts.headers||{})}, cache:'no-store'});
+  if (r.status === 404 && !opts.method) return null;
+  if (!r.ok){ const t = await r.text(); throw new Error(r.status + ' ' + t.slice(0,160)); }
+  return r.status === 204 ? null : r.json();
+}
+const b64utf8 = s => btoa(unescape(encodeURIComponent(s)));
+const fromb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const fileB64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+
+async function loadData(){
+  const f = await gh('messages.json');
+  if (f){ dataSha = f.sha; data = JSON.parse(fromb64(f.content)); if (!Array.isArray(data.messages)) data.messages = []; }
+  else { dataSha = null; data = {messages:[]}; }
+}
+async function saveData(msg){
+  const body = {message: msg, branch: BR, content: b64utf8(JSON.stringify(data, null, 2) + '\n')};
+  if (dataSha) body.sha = dataSha;
+  const r = await gh('messages.json', {method:'PUT', body: JSON.stringify(body)});
+  dataSha = r.content.sha;
+}
+async function putFile(name, b64, msg){
+  const old = await gh(name);
+  const body = {message: msg, branch: BR, content: b64}; if (old) body.sha = old.sha;
+  await gh(name, {method:'PUT', body: JSON.stringify(body)});
+}
+async function delFile(name, msg){
+  const old = await gh(name); if (!old) return;
+  await gh(name, {method:'DELETE', body: JSON.stringify({message: msg, branch: BR, sha: old.sha})});
+}
+
+function posterFrom(file){
+  return new Promise(res => {
+    const v = document.createElement('video'), u = URL.createObjectURL(file); v.muted = true; v.playsInline = true; v.src = u;
+    const done = b => { URL.revokeObjectURL(u); res(b); };
+    v.onloadeddata = () => { v.currentTime = Math.min(3, (v.duration || 3) / 3); };
+    v.onseeked = () => { try { const c = document.createElement('canvas'); c.width = 640; c.height = Math.round(640 * (v.videoHeight || 360) / (v.videoWidth || 640));
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(done, 'image/jpeg', .8); } catch(e){ done(null); } };
+    v.onerror = () => done(null); setTimeout(() => done(null), 10000);
+  });
+}
+
+function defaultDate(){ const d = new Date(); d.setSeconds(0,0); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); $('fAt').value = d.toISOString().slice(0,16); }
+const progress = p => { $('bar').style.display = p == null ? 'none' : 'block'; $('bar').firstChild.style.width = (p||0) + '%'; };
+
+function renderList(){
+  const l = $('list'); l.textContent = '';
+  const list = [...data.messages].sort((a,b) => new Date(b.date) - new Date(a.date));
+  if (!list.length){ const p = document.createElement('p'); p.className = 'help'; p.textContent = 'Aucun message pour l’instant.'; l.append(p); return; }
+  for (const m of list){
+    const r = document.createElement('div'); r.className = 'li';
+    const img = document.createElement('img'); img.alt = ''; img.src = m.id.replace(/[^A-Za-z0-9_.-]/g,'') + '.jpg';
+    const d = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = (m.title || 'Sans titre') + ' · ' + (m.from || '');
+    const s = document.createElement('small'); s.textContent = (new Date(m.date) <= new Date() ? 'Arrivé ' : 'Programmé pour ') + fmt(m.date);
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn alt'; del.textContent = 'Supprimer';
+    let armed = false;
+    del.onclick = async () => {
+      if (!armed){ armed = true; del.textContent = 'Confirmer'; setTimeout(() => { armed = false; del.textContent = 'Supprimer'; }, 4000); return; }
+      del.disabled = true;
+      try { await loadData(); data.messages = data.messages.filter(x => x.id !== m.id); await saveData('Retire ' + m.id);
+        await delFile(m.id + '.mp4', 'Supprime vidéo ' + m.id); await delFile(m.id + '.jpg', 'Supprime image ' + m.id); renderList(); }
+      catch(e){ $('fMsg').textContent = 'Suppression impossible : ' + e.message; del.disabled = false; }
+    };
+    d.append(b, s, del); r.append(img, d); l.append(r);
+  }
+}
+
+async function start(){
+  $('setup').hidden = true;
+  try { await loadData(); $('send').hidden = false; $('sent').hidden = false; defaultDate(); renderList(); }
+  catch(e){ $('setup').hidden = false; $('tokMsg').textContent = 'Le jeton ne fonctionne pas (' + e.message.slice(0,60) + '). Vérifie ses droits.'; }
+}
+$('saveTok').onclick = () => { token = $('tok').value.trim(); try { localStorage.setItem('pn_token', token); } catch(e){} start(); };
+$('forget').onclick = () => { try { localStorage.removeItem('pn_token'); } catch(e){} token = ''; location.reload(); };
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); const msg = $('fMsg'); const f = $('fVideo').files[0];
+  if (!f){ msg.textContent = 'Choisis d’abord une vidéo.'; return; }
+  if (f.size > 45 * 1048576){ msg.textContent = 'Vidéo trop lourde (' + (f.size/1048576).toFixed(1) + ' Mo). Exporte-la en 720p dans CapCut (et retire la fin CapCut).'; return; }
+  const d = $('fAt').value ? new Date($('fAt').value) : new Date();
+  const p = n => String(n).padStart(2,'0');
+  const id = d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '-' + Math.random().toString(36).slice(2,6);
+  $('go').disabled = true;
+  try {
+    msg.textContent = 'Les lutins préparent l’enveloppe…'; progress(10);
+    const poster = await posterFrom(f);
+    msg.textContent = 'Le traîneau emporte la vidéo… (garde l’écran allumé)'; progress(30);
+    await putFile(id + '.mp4', await fileB64(f), 'Vidéo ' + id); progress(75);
+    if (poster) await putFile(id + '.jpg', await fileB64(poster), 'Image ' + id); progress(88);
+    await loadData();
+    data.messages.push({id, date: d.toISOString(), from: $('fFrom').value, title: $('fTitle').value.trim(), note: $('fNote').value.trim()});
+    await saveData('Message ' + id); progress(100);
+    msg.textContent = 'Message envoyé ! Il sera visible chez Léonne dans 1 à 2 minutes' + (d > new Date() ? ', et s’ouvrira ' + fmt(d) + '.' : '.');
+    $('form').reset(); defaultDate(); renderList();
+  } catch(err){ msg.textContent = 'Oups, le traîneau a calé : ' + err.message.slice(0,120); }
+  finally { $('go').disabled = false; setTimeout(() => progress(null), 1500); }
+});
+
+if (token) start(); else $('setup').hidden = false;
+}
+</script>
+</body>
+</html>
