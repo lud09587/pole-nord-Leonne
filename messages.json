@@ -13,6 +13,13 @@
       "from": "Le Père Noël",
       "title": "Ta liste de Noël est bien arrivée !",
       "note": "Ho ho ho, ma chère Léonne !\nTa liste est arrivée au Pôle Nord. Avec Turlimimi, le lutin et le petit dragon de la lune, nous l'avons lue en entier… et je l'ai tamponnée dans mon grand livre. Continue à danser, à rêver et à bien travailler !"
+    },
+    {
+      "id": "03_fete_village",
+      "date": "2026-12-01T19:30:00.000Z",
+      "from": "Le Père Noël",
+      "title": "La grande fête du village des lutins !",
+      "note": "Ho ho ho, ma chère Léonne !\nRegarde comme on s'amuse au Pôle Nord : patins, bataille de boules de neige et feu d'artifice… Mais chut, la fête est finie : tout le monde retourne à l'atelier préparer tes cadeaux !"
     }
   ]
 }
