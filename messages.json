@@ -20,6 +20,13 @@
       "from": "Le Père Noël",
       "title": "La grande fête du village des lutins !",
       "note": "Ho ho ho, ma chère Léonne !\nRegarde comme on s'amuse au Pôle Nord : patins, bataille de boules de neige et feu d'artifice… Mais chut, la fête est finie : tout le monde retourne à l'atelier préparer tes cadeaux !"
+    },
+    {
+      "id": "04_mission_speciale",
+      "date": "2026-12-02T19:32:00.000Z",
+      "from": "Le Père Noël",
+      "title": "Mission spéciale : les lutins arrivent chez toi !",
+      "note": "Ho ho ho, ma chère Léonne !\nJ'ai confié une mission très spéciale à Turlimimi et à son ami lutin : veiller sur toi jusqu'à Noël. Ils ont fait leurs valises et le dragon de la lune les emmène jusqu'à ta maison… Ouvre bien les yeux, ils ne sont plus très loin !"
     }
   ]
 }
